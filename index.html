@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ee">
+<title>Renewly — never get caught with an expired document</title>
+<meta name="description" content="Passport, licence, insurance, PUC, warranties, free trials. Renewly reminds you early enough to actually renew, and tells you what to bring.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <section id="home" class="screen">
+    <header class="top">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>Renewly</div>
+      <button class="icon-btn" id="openMenu" aria-label="Backup and settings"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </header>
+
+    <div class="hero" id="hero"></div>
+    <div class="buckets" id="buckets"></div>
+
+    <div class="intro hidden" id="intro">
+      <h2>What runs out in your life?</h2>
+      <p>Tap everything you have. You'll set the dates next, and you can skip any you don't know yet.</p>
+      <div class="quick" id="quick"></div>
+      <button class="btn primary wide" id="quickGo" disabled>Add selected</button>
+    </div>
+  </section>
+
+  <!-- PICK A KIND -->
+  <section id="pick" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 class="h">What expires?</h1><span></span>
+    </header>
+    <input class="search" id="kindSearch" placeholder="Search: passport, insurance, Netflix…" autocomplete="off">
+    <div id="kinds"></div>
+  </section>
+
+  <!-- EDIT -->
+  <section id="edit" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 class="h" id="editH">Passport</h1><span></span>
+    </header>
+    <div class="edit-em" id="editEm">🛂</div>
+    <label class="field"><span>Name it</span><input id="fTitle" placeholder="e.g. My passport"></label>
+    <label class="field"><span>Expires on</span><input type="date" id="fDate"></label>
+    <div class="chips" id="dateChips"></div>
+    <p class="lead" id="leadNote"></p>
+    <label class="field"><span>Remind me</span>
+      <select id="fLead"><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="14">2 weeks before</option><option value="30">1 month before</option><option value="60">2 months before</option><option value="90">3 months before</option><option value="180">6 months before</option></select>
+    </label>
+    <label class="field"><span>Notes (number, policy no., who to call)</span><textarea id="fNotes" rows="3" placeholder="Optional"></textarea></label>
+    <button class="btn primary wide" id="saveBtn">Save</button>
+    <button class="btn danger wide hidden" id="delBtn">Delete</button>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span></span>
+      <button class="icon-btn" id="editBtn" aria-label="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    </header>
+    <div id="dBody"></div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 class="h">Backup &amp; settings</h1><span></span>
+    </header>
+    <div class="list">
+      <button class="row" id="icsAll"><b>📅 Put every reminder in my calendar</b><small>Downloads one calendar file. Works with Google Calendar, Apple and Outlook, so you're reminded even without this app.</small></button>
+      <button class="row" id="exportBtn"><b>💾 Save a backup</b><small>A small file with everything you've added.</small></button>
+      <label class="row"><b>📂 Restore a backup</b><small>Pick a Renewly backup file.</small><input type="file" accept=".json,application/json" id="importFile" hidden></label>
+      <button class="row" id="notifyBtn"><b>🔔 Notifications</b><small id="notifyState">Checking…</small></button>
+      <button class="row" id="sampleBtn"><b>✨ Show me an example</b><small>Fill the app with a sample household to see how it works.</small></button>
+      <button class="row danger" id="wipeBtn"><b>Delete everything</b><small>Removes all items from this phone.</small></button>
+    </div>
+    <p class="foot">Renewly keeps everything on this device. No account, no server, no tracking. Made by Dev Agarwal.</p>
+  </section>
+
+  <button class="fab hidden" id="fab" aria-label="Add something that expires"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Add</span></button>
+  <div class="toast hidden" id="toast" role="status"></div>
+</div>
+</body>
+</html>
